@@ -7,6 +7,8 @@ import heroRoute from "./routes/hero.route.js";
 import aboutRoute from "./routes/about.route.js";
 import cultureAndTraditionRoute from "./routes/cultureAndTradition.route.js"; 
 import storyRoute from "./routes/story.route.js";
+import communityRoute from "./routes/community.route.js";
+import communityPostRoute from "./routes/communityPost.route.js";
 import multer from "multer";
 import connectCloudinary from "./config/cloudinary.js";
 
@@ -27,6 +29,8 @@ app.use("/api/tajpuriya-samaj/hero", logger,upload.array("images", 5),heroRoute)
 app.use("/api/tajpuriya-samaj/about",logger, upload.array("images", 5), aboutRoute);
 app.use("/api/tajpuriya-samaj/culture-and-tradition", upload.array("images", 5), logger, cultureAndTraditionRoute);
 app.use("/api/tajpuriya-samaj/stories",upload.array("images", 5),logger,  storyRoute);
+app.use("/api/tajpuriya-samaj/community", logger, upload.fields([{ name: "profileImage", maxCount: 1 }, { name: "coverImage", maxCount: 1 }]), communityRoute);
+app.use("/api/tajpuriya-samaj/community-posts", logger, upload.array("files", 10), communityPostRoute);
 app.get("/", (req, res) => {
   res.json({
     status:"ok",
