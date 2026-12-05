@@ -3,29 +3,37 @@ import bcrypt from "bcrypt";
 import uploadFile from "../utils/fileUploader.js";
 
 const register = async (data, files) => {
-  const existing = await Community.findOne({
-    $or: [{ email: data.email }, { username: data.username }],
-  });
-  if (existing) throw new Error("Email or username already taken.");
+  const existing = await Community.findOne({ email: data.email });
+  if (existing) throw new Error("Email already taken.");
 
   const hashedPassword = bcrypt.hashSync(data.password, bcrypt.genSaltSync(10));
 
-  let profileImageUrl, coverImageUrl;
+  let profileImageUrl;
   if (files?.profileImage?.[0]) {
     const uploaded = await uploadFile([files.profileImage[0]]);
     profileImageUrl = uploaded[0].url;
   }
-  if (files?.coverImage?.[0]) {
-    const uploaded = await uploadFile([files.coverImage[0]]);
-    coverImageUrl = uploaded[0].url;
-  }
+
+  const { fullName, email, phone, location } = data;
 
   const member = await Community.create({
-    ...data,
+    fullName,
+    email,
+    phone,
+    location,
     password: hashedPassword,
     profileImageUrl,
-    coverImageUrl,
   });
+
+  return member;
+};
+
+const login = async (data) => {
+  const member = await Community.findOne({ email: data.email });
+  if (!member) throw new Error("Invalid credentials.");
+
+  const isMatch = bcrypt.compareSync(data.password, member.password);
+  if (!isMatch) throw new Error("Invalid credentials.");
 
   return member;
 };
@@ -50,4 +58,4 @@ const remove = async (id) => {
   return member;
 };
 
-export default { register, getAll, getOne, update, remove };
+export default { register, login, getAll, getOne, update, remove };

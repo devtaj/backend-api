@@ -2,9 +2,13 @@ import communityPostService from "../services/communityPost.service.js";
 
 const createPost = async (req, res) => {
   try {
+    console.log("BODY:", req.body);
+    console.log("FILES:", req.files);
+    console.log("USER:", req.user);
     const post = await communityPostService.createPost(req.body, req.files, req.user._id);
     return res.status(201).json({ success: true, message: "Post created successfully.", data: post });
   } catch (error) {
+    console.log("CREATE POST ERROR:", error);
     return res.status(400).json({ success: false, message: error.message });
   }
 };

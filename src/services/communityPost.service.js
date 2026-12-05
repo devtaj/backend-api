@@ -1,9 +1,13 @@
 import CommunityPost from "../models/CommunityPost.js";
 import uploadFile from "../utils/fileUploader.js";
 import uploadVideo from "../utils/videoUploader.js";
+import mongoose from "mongoose";
 
 const createPost = async (data, files, authorId) => {
   const { type, caption } = data;
+
+  if (!type) throw new Error("type is required.");
+
   let mediaUrls = [];
 
   if (type === "photo" && files?.length) {
@@ -20,20 +24,26 @@ const createPost = async (data, files, authorId) => {
     throw new Error(`At least one file is required for a ${type} post.`);
   }
 
-  const post = await CommunityPost.create({ author: authorId, type, caption, mediaUrls });
-  return post.populate("author", "fullName username profileImageUrl");
+  const post = await CommunityPost.create({
+    author: new mongoose.Types.ObjectId(authorId),
+    type,
+    caption,
+    mediaUrls,
+  });
+
+  return await CommunityPost.findById(post._id).populate("author", "fullName profileImageUrl");
 };
 
 const getAllPosts = async () =>
   CommunityPost.find({ isActive: true })
-    .populate("author", "fullName username profileImageUrl")
-    .populate("comments.author", "fullName username profileImageUrl")
+    .populate("author", "fullName profileImageUrl")
+    .populate("comments.author", "fullName profileImageUrl")
     .sort({ createdAt: -1 });
 
 const getPostById = async (id) => {
   const post = await CommunityPost.findById(id)
-    .populate("author", "fullName username profileImageUrl")
-    .populate("comments.author", "fullName username profileImageUrl");
+    .populate("author", "fullName profileImageUrl")
+    .populate("comments.author", "fullName profileImageUrl");
   if (!post) throw new Error("Post not found.");
   return post;
 };
@@ -74,7 +84,7 @@ const addComment = async (postId, userId, text) => {
     postId,
     { $push: { comments: { author: userId, text } } },
     { new: true }
-  ).populate("comments.author", "fullName username profileImageUrl");
+  ).populate("comments.author", "fullName profileImageUrl");
   if (!post) throw new Error("Post not found.");
   return post.comments.at(-1);
 };

@@ -29,8 +29,8 @@ app.use("/api/tajpuriya-samaj/hero", logger,upload.array("images", 5),heroRoute)
 app.use("/api/tajpuriya-samaj/about",logger, upload.array("images", 5), aboutRoute);
 app.use("/api/tajpuriya-samaj/culture-and-tradition", upload.array("images", 5), logger, cultureAndTraditionRoute);
 app.use("/api/tajpuriya-samaj/stories",upload.array("images", 5),logger,  storyRoute);
-app.use("/api/tajpuriya-samaj/community", logger, upload.fields([{ name: "profileImage", maxCount: 1 }, { name: "coverImage", maxCount: 1 }]), communityRoute);
-app.use("/api/tajpuriya-samaj/community-posts", logger, upload.array("files", 10), communityPostRoute);
+app.use("/api/tajpuriya-samaj/community", logger, communityRoute);
+app.use("/api/tajpuriya-samaj/community-posts", logger, communityPostRoute);
 app.get("/", (req, res) => {
   res.json({
     status:"ok",
