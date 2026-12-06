@@ -30,7 +30,7 @@ const login = async (req, res) => {
     return res.status(200).json({
       success: true,
       message: "Login successful.",
-      data: { _id: member._id, fullName: member.fullName, email: member.email },
+      data: { _id: member._id, fullName: member.fullName, email: member.email, profileImageUrl: member.profileImageUrl },
     });
   } catch (error) {
     return res.status(400).json({ success: false, message: error.message });
@@ -64,6 +64,15 @@ const update = async (req, res) => {
   }
 };
 
+const updateImage = async (req, res) => {
+  try {
+    const member = await communityService.updateImage(req.user._id, req.file);
+    return res.status(200).json({ success: true, message: "Profile image updated successfully.", data: member });
+  } catch (error) {
+    return res.status(400).json({ success: false, message: error.message });
+  }
+};
+
 const remove = async (req, res) => {
   try {
     await communityService.remove(req.params.id);
@@ -73,4 +82,4 @@ const remove = async (req, res) => {
   }
 };
 
-export default { register, login, getAll, getOne, update, remove };
+export default { register, login, getAll, getOne, update, updateImage, remove };

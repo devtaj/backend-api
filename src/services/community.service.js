@@ -46,6 +46,18 @@ const getOne = async (id) => {
   return member;
 };
 
+const updateImage = async (id, file) => {
+  if (!file) throw new Error("No image provided.");
+  const uploaded = await uploadFile([file]);
+  const member = await Community.findByIdAndUpdate(
+    id,
+    { profileImageUrl: uploaded[0].url },
+    { new: true }
+  ).select("-password");
+  if (!member) throw new Error("Member not found.");
+  return member;
+};
+
 const update = async (id, data) => {
   const member = await Community.findByIdAndUpdate(id, data, { new: true }).select("-password");
   if (!member) throw new Error("Member not found.");
@@ -58,4 +70,4 @@ const remove = async (id) => {
   return member;
 };
 
-export default { register, login, getAll, getOne, update, remove };
+export default { register, login, getAll, getOne, update, updateImage, remove };
