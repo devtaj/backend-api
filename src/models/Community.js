@@ -33,6 +33,8 @@ const communitySchema = new mongoose.Schema(
       type: Boolean,
       default: true,
     },
+    followers: [{ type: mongoose.Schema.Types.ObjectId, ref: "Community" }],
+    following: [{ type: mongoose.Schema.Types.ObjectId, ref: "Community" }],
   },
   { timestamps: true }
 );

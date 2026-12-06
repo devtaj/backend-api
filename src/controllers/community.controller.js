@@ -73,6 +73,15 @@ const updateImage = async (req, res) => {
   }
 };
 
+const toggleFollow = async (req, res) => {
+  try {
+    const result = await communityService.toggleFollow(req.params.id, req.user._id);
+    return res.status(200).json({ success: true, data: result });
+  } catch (error) {
+    return res.status(400).json({ success: false, message: error.message });
+  }
+};
+
 const remove = async (req, res) => {
   try {
     await communityService.remove(req.params.id);
@@ -82,4 +91,4 @@ const remove = async (req, res) => {
   }
 };
 
-export default { register, login, getAll, getOne, update, updateImage, remove };
+export default { register, login, getAll, getOne, update, updateImage, toggleFollow, remove };

@@ -9,6 +9,7 @@ const upload = multer({ storage: multer.memoryStorage() });
 // Posts CRUD
 router.post("/", upload.array("files", 10), auth, communityPostController.createPost);
 router.get("/", auth, communityPostController.getAllPosts);
+router.get("/by-user/:userId", auth, communityPostController.getPostsByUser);
 router.get("/:id", auth, communityPostController.getPostById);
 router.put("/:id", auth, communityPostController.updatePost);
 router.delete("/:id", auth, communityPostController.deletePost);

@@ -48,6 +48,12 @@ const getPostById = async (id) => {
   return post;
 };
 
+const getPostsByUser = async (userId) =>
+  CommunityPost.find({ author: userId, isActive: true })
+    .populate("author", "fullName profileImageUrl")
+    .populate("comments.author", "fullName profileImageUrl")
+    .sort({ createdAt: -1 });
+
 const updatePost = async (id, authorId, data) => {
   const post = await CommunityPost.findOneAndUpdate(
     { _id: id, author: authorId },
@@ -99,4 +105,4 @@ const deleteComment = async (postId, commentId, userId) => {
   return post;
 };
 
-export default { createPost, getAllPosts, getPostById, updatePost, deletePost, toggleLike, addComment, deleteComment };
+export default { createPost, getAllPosts, getPostsByUser, getPostById, updatePost, deletePost, toggleLike, addComment, deleteComment };

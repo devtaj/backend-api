@@ -31,6 +31,15 @@ const getPostById = async (req, res) => {
   }
 };
 
+const getPostsByUser = async (req, res) => {
+  try {
+    const posts = await communityPostService.getPostsByUser(req.params.userId);
+    return res.status(200).json({ success: true, data: posts });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: error.message });
+  }
+};
+
 const updatePost = async (req, res) => {
   try {
     const post = await communityPostService.updatePost(req.params.id, req.user._id, req.body);
@@ -76,4 +85,4 @@ const deleteComment = async (req, res) => {
   }
 };
 
-export default { createPost, getAllPosts, getPostById, updatePost, deletePost, toggleLike, addComment, deleteComment };
+export default { createPost, getAllPosts, getPostsByUser, getPostById, updatePost, deletePost, toggleLike, addComment, deleteComment };

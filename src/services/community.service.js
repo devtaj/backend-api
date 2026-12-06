@@ -41,9 +41,33 @@ const login = async (data) => {
 const getAll = async () => Community.find().select("-password");
 
 const getOne = async (id) => {
-  const member = await Community.findById(id).select("-password");
+  const member = await Community.findById(id)
+    .select("-password")
+    .populate("followers", "fullName profileImageUrl")
+    .populate("following", "fullName profileImageUrl");
   if (!member) throw new Error("Member not found.");
   return member;
+};
+
+const toggleFollow = async (targetId, requesterId) => {
+  if (targetId.toString() === requesterId.toString())
+    throw new Error("You cannot follow yourself.");
+
+  const target = await Community.findById(targetId);
+  const requester = await Community.findById(requesterId);
+  if (!target || !requester) throw new Error("Member not found.");
+
+  const alreadyFollowing = requester.following.includes(targetId);
+
+  if (alreadyFollowing) {
+    await Community.findByIdAndUpdate(requesterId, { $pull: { following: targetId } });
+    await Community.findByIdAndUpdate(targetId, { $pull: { followers: requesterId } });
+    return { following: false };
+  } else {
+    await Community.findByIdAndUpdate(requesterId, { $addToSet: { following: targetId } });
+    await Community.findByIdAndUpdate(targetId, { $addToSet: { followers: requesterId } });
+    return { following: true };
+  }
 };
 
 const updateImage = async (id, file) => {
@@ -70,4 +94,4 @@ const remove = async (id) => {
   return member;
 };
 
-export default { register, login, getAll, getOne, update, updateImage, remove };
+export default { register, login, getAll, getOne, toggleFollow, update, updateImage, remove };
