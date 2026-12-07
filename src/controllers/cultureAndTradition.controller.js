@@ -41,6 +41,15 @@ const fetchCultureandTraditins = async (req, res) => {
   }
 };
 
+const fetchCultureandTraditinsById = async(req, res) => {
+    try {
+        const data = await cultureAndTraditionService.fetchCultureandTraditinsById(req.params.id);
+        res.status(200).json({ success: true, data });
+    } catch(error) {
+        res.status(404).json({ success: false, message: error.message });
+    }
+};
+
 const updateCultureandTraditions= async(req, res)=>{
     try{
         const cultureandTraditions= await cultureAndTraditionService.updateCultureandTraditions(req.params.id, req.body);
@@ -68,4 +77,4 @@ const deleteCultureandTraditions= async(req, res)=>{
     }
 }
 
-export default { createCultureandTraditins, fetchCultureandTraditins, updateCultureandTraditions,deleteCultureandTraditions };
+export default { createCultureandTraditins, fetchCultureandTraditins, fetchCultureandTraditinsById, updateCultureandTraditions, deleteCultureandTraditions };

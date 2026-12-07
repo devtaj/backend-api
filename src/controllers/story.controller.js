@@ -32,6 +32,15 @@ const fetchStory= async(req, res)=>{
         res.json(error.message)
     }
 }
+const fetchStoryById = async(req, res) => {
+    try {
+        const storyData = await storyService.fetchStoryById(req.params.id);
+        res.status(200).json({ success: true, message: "Story Fetched Successfully", data: storyData });
+    } catch(error) {
+        res.status(404).json({ success: false, message: error.message });
+    }
+}
+
 const updatStory= async(req, res)=>{
     try{
         const storyData= await storyService.updateStory(req.params.id, req.body);
@@ -54,4 +63,4 @@ const deleteStory=async(req, res)=>{
     })
 }
 
-export default {createStory, fetchStory, updatStory, deleteStory}
+export default {createStory, fetchStory, fetchStoryById, updatStory, deleteStory}

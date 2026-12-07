@@ -8,6 +8,7 @@ const router= express.Router();
 
 router.post("/post", auth, storyController.createStory);
 router.get("/", storyController.fetchStory);
+router.get("/:id", storyController.fetchStoryById);
 router.put("/update/:id", storyController.updatStory);
 router.delete("/delete/:id", storyController.deleteStory)
 

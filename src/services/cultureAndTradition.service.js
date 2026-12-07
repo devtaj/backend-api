@@ -10,6 +10,11 @@ const fetchCultureandTraditins= async()=>{
     const cultureandTraditinsData= await CultureandTraditins.find().populate("createdBy", "name");
     return cultureandTraditinsData;
 }
+const fetchCultureandTraditinsById= async(id)=>{
+    const data= await CultureandTraditins.findById(id).populate("createdBy", "name");
+    if(!data) throw new Error("Not found.");
+    return data;
+}
 const updateCultureandTraditions= async(id, data)=>{
     const cultureandTraditionsData= await CultureandTraditins.findByIdAndUpdate(id, data,{
         new:true
@@ -22,4 +27,4 @@ const deleteCultureandTraditions= async(id)=>{
     return cultureandTraditions;
 }
 
-export default {createCultureandTraditins, fetchCultureandTraditins, updateCultureandTraditions, deleteCultureandTraditions}
+export default {createCultureandTraditins, fetchCultureandTraditins, fetchCultureandTraditinsById, updateCultureandTraditions, deleteCultureandTraditions}

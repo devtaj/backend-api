@@ -6,6 +6,7 @@ const router= express.Router();
 
 router.post("/post",auth, cultureAndTraditionController.createCultureandTraditins);
 router.get("/", cultureAndTraditionController.fetchCultureandTraditins);
+router.get("/:id", cultureAndTraditionController.fetchCultureandTraditinsById);
 router.put("/update/:id", cultureAndTraditionController.updateCultureandTraditions);
 router.delete("/delete/:id", cultureAndTraditionController.deleteCultureandTraditions);
 export default router;

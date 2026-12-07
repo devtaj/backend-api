@@ -11,6 +11,11 @@ const fetchStory= async()=>{
     const storyData= await Story.find().populate("createdBy", "name");
     return storyData;
 }
+const fetchStoryById= async(id)=>{
+    const storyData= await Story.findById(id).populate("createdBy", "name");
+    if(!storyData) throw new Error("Story not found.");
+    return storyData;
+}
 
 const updateStory= async(id, data)=>{
     const storyData= await Story.findByIdAndUpdate(id, data, {
@@ -24,4 +29,4 @@ const deleteStory= async(id)=>{
 
     return storyData;
 }
-export default {createStory, fetchStory, updateStory, deleteStory}
+export default {createStory, fetchStory, fetchStoryById, updateStory, deleteStory}
