@@ -9,6 +9,7 @@ const upload = multer({ storage: multer.memoryStorage() });
 
 router.post("/register", upload.fields([{ name: "profileImage", maxCount: 1 }]), communityController.register);
 router.post("/login", communityController.login);
+router.get("/counts", communityController.getCounts);
 router.get("/", auth, communityController.getAll);
 router.put("/update-image", upload.single("profileImage"), auth, communityController.updateImage);
 router.patch("/:id/follow", auth, communityController.toggleFollow);

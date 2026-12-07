@@ -76,7 +76,16 @@ const loginUser = async (req, res) => {
   }
 };
 
-const fetchUser= async(req, res)=>{
+const getCounts = async (req, res) => {
+  try {
+    const count = await authService.getCounts();
+    return res.status(200).json({ success: true, data: { leaders: count } });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+const fetchUser = async (req, res) => {
   try{
     const user= await authService.fetchUser();
     res.status(201).json(user);
@@ -151,4 +160,4 @@ const deleteUser= async(req, res)=>{
 
 
 
-export default { registerUser, loginUser, fetchUser, updateUser, deleteUser, updateImageUrl };
+export default { registerUser, loginUser, fetchUser, updateUser, deleteUser, updateImageUrl, getCounts };

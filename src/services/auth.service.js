@@ -15,6 +15,11 @@ const registerUser = async (data) => {
   }
 };
 
+const getCounts = async () => {
+  const count = await User.countDocuments();
+  return count;
+};
+
 const fetchUser = async () => {
   try {
     const user = await User.find();
@@ -103,4 +108,4 @@ const loginUser = async (data) => {
   }
 };
 
-export default { registerUser, loginUser, fetchUser, updateUser, deleteUser, updateImageUrl };
+export default { registerUser, loginUser, fetchUser, updateUser, deleteUser, updateImageUrl, getCounts };

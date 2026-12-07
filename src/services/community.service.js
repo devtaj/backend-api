@@ -40,6 +40,8 @@ const login = async (data) => {
 
 const getAll = async () => Community.find().select("-password");
 
+const getCounts = async () => Community.countDocuments();
+
 const getOne = async (id) => {
   const member = await Community.findById(id)
     .select("-password")
@@ -94,4 +96,4 @@ const remove = async (id) => {
   return member;
 };
 
-export default { register, login, getAll, getOne, toggleFollow, update, updateImage, remove };
+export default { register, login, getAll, getOne, getCounts, toggleFollow, update, updateImage, remove };

@@ -37,6 +37,15 @@ const login = async (req, res) => {
   }
 };
 
+const getCounts = async (req, res) => {
+  try {
+    const count = await communityService.getCounts();
+    return res.status(200).json({ success: true, data: { members: count } });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: error.message });
+  }
+};
+
 const getAll = async (req, res) => {
   try {
     const members = await communityService.getAll();
@@ -91,4 +100,4 @@ const remove = async (req, res) => {
   }
 };
 
-export default { register, login, getAll, getOne, update, updateImage, toggleFollow, remove };
+export default { register, login, getAll, getOne, getCounts, update, updateImage, toggleFollow, remove };

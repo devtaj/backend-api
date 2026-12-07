@@ -8,6 +8,7 @@ import roleBasedAuth from "../middlewares/roleBasedAuth.js";
 const router = express.Router();
 
 router.post("/register",validate(validateSchema.registerSchema), authController.registerUser);
+router.get("/counts", authController.getCounts);
 router.get("/users", auth,roleBasedAuth,authController.fetchUser);
 router.put("/update-image", auth, roleBasedAuth, authController.updateImageUrl);
 router.post("/login", validate(validateSchema.loginSchema), authController.loginUser);
