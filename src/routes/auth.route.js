@@ -11,7 +11,7 @@ router.post("/register",auth, roleBasedAuth,validate(validateSchema.registerSche
 router.get("/counts", authController.getCounts);
 router.get("/users", auth,roleBasedAuth,authController.fetchUser);
 router.put("/update-image", auth, roleBasedAuth, authController.updateImageUrl);
-router.post("/login", auth, roleBasedAuth, validate(validateSchema.loginSchema), authController.loginUser);
+router.post("/login",  validate(validateSchema.loginSchema), authController.loginUser);
 router.put("/update/:id", auth, roleBasedAuth, authController.updateUser);
 router.delete("/delete/:id", auth, roleBasedAuth, authController.deleteUser);
 
