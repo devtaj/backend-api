@@ -9,7 +9,7 @@ const router = express.Router();
 
 router.post("/register",auth, roleBasedAuth,validate(validateSchema.registerSchema), authController.registerUser);
 router.get("/counts", authController.getCounts);
-router.get("/users", auth,authController.fetchUser);
+router.get("/users", authController.fetchUser);
 router.put("/update-image", auth, roleBasedAuth, authController.updateImageUrl);
 router.post("/login",  validate(validateSchema.loginSchema), authController.loginUser);
 router.put("/update/:id", auth, roleBasedAuth, authController.updateUser);
