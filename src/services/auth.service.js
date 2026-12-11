@@ -22,7 +22,8 @@ const getCounts = async () => {
 
 const fetchUser = async () => {
   try {
-    const user = await User.find();
+    const user = await User.find().select("-password -__v")
+    .sort({ createdAt: -1 });
 
     if (!user) {
       throw {
